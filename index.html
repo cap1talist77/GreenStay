@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenStay Premium UI — Еко-система</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2D5A27;
+            --primary-dark: #1F3F1B;
+            --accent: #F4A261;
+            --neutral-bg: #FAFAFA;
+            --error: #E76F51;
+        }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--neutral-bg); scroll-behavior: smooth; }
+
+        /* --- UI KIT STATES --- */
+        .btn-primary { @apply bg-[#2D5A27] text-white font-bold rounded-xl transition-all duration-300; }
+        .btn-primary:hover { @apply bg-[#1F3F1B] shadow-xl shadow-green-900/20 translate-y-[-2px]; }
+        .btn-primary:active { @apply scale-95; }
+        .btn-primary:disabled { @apply bg-gray-300 cursor-not-allowed transform-none shadow-none; }
+
+        .input-field { @apply w-full border border-gray-200 p-4 rounded-xl outline-none transition-all duration-200 bg-white; }
+        .input-field:focus { @apply border-[#2D5A27] ring-4 ring-green-50; }
+        .input-field.error { @apply border-[#E76F51] bg-red-50 focus:ring-red-50; }
+
+        .page-transition { display: none; }
+        .page-transition.active { display: block; animation: slideUp 0.5s ease-out; }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+    </style>
+</head>
+<body class="text-[#1A1D1F]">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-100">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2 cursor-pointer" onclick="goTo('home')">
+                <div class="w-10 h-10 bg-[#2D5A27] rounded-xl flex items-center justify-center text-white font-black">G</div>
+                <span class="text-xl font-extrabold tracking-tighter text-[#2D5A27]">GreenStay</span>
+            </div>
+            
+            <nav class="hidden lg:flex items-center gap-8 text-sm font-bold text-gray-500">
+                <a href="#" onclick="goTo('home')" class="hover:text-black transition">Головна</a>
+                <a href="#" onclick="goTo('catalog')" class="hover:text-black transition">Каталог</a>
+                <a href="#" onclick="goTo('details')" class="hover:text-black transition">Спецпропозиції</a>
+                <a href="#" class="hover:text-black transition">Про нас</a>
+            </nav>
+
+            <div class="flex items-center gap-6">
+                <button onclick="toggleModal('loginModal')" class="text-sm font-bold text-gray-700 hover:text-green-800">Увійти</button>
+                <button class="btn-primary px-6 py-3 text-sm">Почати</button>
+                <div class="lg:hidden w-8 h-8 flex flex-col justify-center gap-1.5 cursor-pointer">
+                    <div class="w-full h-0.5 bg-black"></div>
+                    <div class="w-2/3 h-0.5 bg-black"></div>
+                    <div class="w-full h-0.5 bg-black"></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="home-page" class="page-transition active">
+        <section class="max-w-[1440px] mx-auto px-6 md:px-12 pt-16 pb-24">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h1 class="text-5xl md:text-7xl font-extrabold leading-[1.1] mb-8">
+                        Знайди свій <span class="text-[#2D5A27]">дзен</span> у самому серці лісу.
+                    </h1>
+                    <p class="text-gray-500 text-lg md:text-xl max-w-lg mb-12">
+                        Найбільша мережа екологічних будиночків в Україні. Без шуму, без пластику, тільки ви та природа.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <button onclick="goTo('catalog')" class="btn-primary px-10 py-5 text-lg">Забронювати зараз</button>
+                        <button class="bg-white border-2 border-gray-100 px-10 py-5 rounded-xl font-bold hover:bg-gray-50 transition">Як це працює?</button>
+                    </div>
+                    <div class="flex gap-12 mt-16">
+                        <div><p class="text-3xl font-extrabold">120+</p><p class="text-gray-400 text-sm">Локацій</p></div>
+                        <div><p class="text-3xl font-extrabold">14k</p><p class="text-gray-400 text-sm">Відвідувачів</p></div>
+                        <div><p class="text-3xl font-extrabold">4.9</p><p class="text-gray-400 text-sm">Середній бал</p></div>
+                    </div>
+                </div>
+                <div class="relative group">
+                    <div class="absolute -inset-4 bg-green-100 rounded-[3rem] -z-10 group-hover:bg-green-200 transition"></div>
+                    <img src="https://images.unsplash.com/photo-1449156001935-d2863fb72690?auto=format&fit=crop&w=1000" class="rounded-[2.5rem] shadow-2xl w-full h-[600px] object-cover">
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <main id="catalog-page" class="page-transition">
+        <section class="max-w-[1440px] mx-auto px-6 md:px-12 py-12">
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-8">
+                <div>
+                    <h2 class="text-4xl font-extrabold mb-4">Вільні будиночки</h2>
+                    <div class="flex gap-3 overflow-x-auto pb-2 no-scrollbar">
+                        <span class="bg-[#2D5A27] text-white px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap">Всі типи</span>
+                        <span class="bg-white border border-gray-200 px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap hover:bg-gray-50 cursor-pointer">Дерев'яні хатини</span>
+                        <span class="bg-white border border-gray-200 px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap hover:bg-gray-50 cursor-pointer">Глемпінги</span>
+                        <span class="bg-white border border-gray-200 px-4 py-2 rounded-lg text-sm font-bold whitespace-nowrap hover:bg-gray-50 cursor-pointer">Скляні куби</span>
+                    </div>
+                </div>
+                <div class="bg-white p-2 rounded-xl border border-gray-100 flex gap-2">
+                    <input type="text" placeholder="Швидкий пошук..." class="outline-none px-4 py-2 text-sm">
+                    <button class="bg-black text-white p-2 rounded-lg">🔍</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-8" id="catalog-grid">
+                </div>
+        </section>
+    </main>
+
+    <main id="details-page" class="page-transition">
+        <section class="max-w-[1440px] mx-auto px-6 md:px-12 py-10">
+            <div class="flex items-center gap-3 text-sm text-gray-400 font-bold mb-8">
+                <span class="cursor-pointer hover:text-black" onclick="goTo('catalog')">Каталог</span>
+                <span>/</span>
+                <span class="text-black">Scandi Mirror Cube</span>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-12">
+                <div class="lg:col-span-8">
+                    <div class="grid grid-cols-4 grid-rows-2 gap-4 h-[600px]">
+                        <div class="col-span-3 row-span-2 overflow-hidden rounded-[2rem]">
+                            <img src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=1000" class="w-full h-full object-cover hover:scale-105 transition duration-700">
+                        </div>
+                        <div class="col-span-1 row-span-1 overflow-hidden rounded-3xl">
+                            <img src="https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=400" class="w-full h-full object-cover">
+                        </div>
+                        <div class="col-span-1 row-span-1 overflow-hidden rounded-3xl relative">
+                            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=400" class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center text-white font-bold cursor-pointer hover:bg-black/60 transition">+12 фото</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <div class="flex justify-between items-start mb-8">
+                            <div>
+                                <h2 class="text-5xl font-black mb-4">Scandi Mirror Cube</h2>
+                                <p class="text-gray-500 font-bold flex items-center gap-2 text-lg">
+                                    📍 Карпати, Високогір'я • <span class="text-[#F4A261]">★ 5.0 (48 відгуків)</span>
+                                </p>
+                            </div>
+                        </div>
+                        <hr class="border-gray-100 mb-8">
+                        <h3 class="text-2xl font-bold mb-4">Про це місце</h3>
+                        <p class="text-gray-600 leading-relaxed text-lg mb-8">
+                            Унікальний дзеркальний будинок, що повністю розчиняється в навколишньому середовищі. Всередині ви знайдете мінімалістичний дизайн, систему "розумний дім" та панорамне вікно з видом на Чорногірський хребет.
+                        </p>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                            <div class="bg-white p-6 rounded-2xl border border-gray-50 shadow-sm text-center">
+                                <p class="text-2xl mb-2">⚡</p><p class="text-xs font-bold uppercase text-gray-400">Solar Energy</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-gray-50 shadow-sm text-center">
+                                <p class="text-2xl mb-2">🔥</p><p class="text-xs font-bold uppercase text-gray-400">Камін</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-gray-50 shadow-sm text-center">
+                                <p class="text-2xl mb-2">📶</p><p class="text-xs font-bold uppercase text-gray-400">Starlink</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl border border-gray-50 shadow-sm text-center">
+                                <p class="text-2xl mb-2">🛁</p><p class="text-xs font-bold uppercase text-gray-400">Джакузі</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-4">
+                    <div class="sticky top-32 bg-white border border-gray-100 rounded-[2.5rem] p-10 shadow-2xl">
+                        <div class="flex justify-between items-center mb-8">
+                            <div><p class="text-3xl font-black text-[#2D5A27]">₴6,200</p><p class="text-xs font-bold text-gray-400">ціна за ніч</p></div>
+                            <div class="bg-green-50 text-[#2D5A27] px-3 py-1 rounded-lg font-bold text-sm">-10% сьогодні</div>
+                        </div>
+
+                        <div class="space-y-6">
+                            <div class="input-group">
+                                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block">Дати перебування</label>
+                                <div class="flex border border-gray-100 rounded-xl overflow-hidden">
+                                    <input type="text" placeholder="12.06.26" class="w-1/2 p-4 text-sm font-bold outline-none border-r border-gray-100">
+                                    <input type="text" placeholder="15.06.26" class="w-1/2 p-4 text-sm font-bold outline-none">
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block">Кількість гостей</label>
+                                <select class="w-full p-4 border border-gray-100 rounded-xl text-sm font-bold outline-none appearance-none bg-gray-50">
+                                    <option>2 дорослих</option>
+                                    <option>2 дорослих + 1 дитина</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="mt-8 space-y-4">
+                            <div class="flex justify-between text-sm font-medium"><p>3 ночі x 6,200</p><p>₴18,600</p></div>
+                            <div class="flex justify-between text-sm font-medium text-green-600"><p>Знижка "Еко-тиждень"</p><p>-₴1,860</p></div>
+                            <hr class="border-gray-50">
+                            <div class="flex justify-between text-xl font-black"><p>Разом</p><p>₴16,740</p></div>
+                        </div>
+
+                        <button onclick="toggleModal('successModal')" class="btn-primary w-full py-5 mt-10 text-lg">Забронювати зараз</button>
+                        <p class="text-[10px] text-center text-gray-400 mt-6 px-4">Натискаючи кнопку, ви погоджуєтесь з правилами перебування в еко-зоні.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div id="loginModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md z-[100] flex items-center justify-center p-6">
+        <div class="bg-white w-full max-w-md rounded-[3rem] p-12 relative animate-slideUp">
+            <button onclick="toggleModal('loginModal')" class="absolute top-8 right-8 text-2xl hover:rotate-90 transition">✕</button>
+            <h2 class="text-4xl font-extrabold mb-4 tracking-tighter">З поверненням</h2>
+            <p class="text-gray-400 mb-10 font-medium">Будь ласка, введіть дані для входу в систему.</p>
+            
+            <div class="space-y-6">
+                <div>
+                    <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Email Address</label>
+                    <input type="email" placeholder="vasyl@ukraine.ua" class="input-field">
+                </div>
+                <div>
+                    <label class="text-[10px] font-black text-gray-400 uppercase mb-2 block tracking-widest">Password</label>
+                    <input type="password" placeholder="••••••••" class="input-field error">
+                    <p class="text-[10px] text-[#E76F51] font-bold mt-2 uppercase">Невірний пароль. Спробуйте ще раз.</p>
+                </div>
+                <button class="btn-primary w-full py-5 mt-4 text-lg">Авторизуватися</button>
+                <p class="text-center text-sm font-bold text-gray-400">Немає аккаунту? <span class="text-[#2D5A27] cursor-pointer">Створити зараз</span></p>
+            </div>
+        </div>
+    </div>
+
+    <div id="successModal" class="hidden fixed inset-0 bg-black/60 backdrop-blur-md z-[100] flex items-center justify-center p-6">
+        <div class="bg-white w-full max-w-sm rounded-[3rem] p-12 text-center animate-slideUp">
+            <div class="w-24 h-24 bg-green-100 text-[#2D5A27] rounded-full flex items-center justify-center mx-auto mb-8 text-4xl">✓</div>
+            <h2 class="text-3xl font-black mb-4">Все вдалося!</h2>
+            <p class="text-gray-400 font-medium mb-10 leading-relaxed">Ваш запит на бронювання Scandi Mirror Cube отримано. Менеджер зв'яжеться з вами.</p>
+            <button onclick="toggleModal('successModal')" class="btn-primary w-full py-4">Зрозуміло</button>
+        </div>
+    </div>
+
+    <footer class="bg-white border-t border-gray-100 pt-20 pb-10">
+        <div class="max-w-[1440px] mx-auto px-6 md:px-12">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-12 mb-20">
+                <div class="col-span-2">
+                    <div class="text-2xl font-black text-[#2D5A27] mb-6">GreenStay</div>
+                    <p class="text-gray-400 text-sm max-w-xs mb-8">Створюємо можливості для глибокого відпочинку без шкоди для екосистеми планети.</p>
+                    <div class="flex gap-4">
+                        <div class="w-10 h-10 bg-gray-50 rounded-lg flex items-center justify-center hover:bg-green-50 cursor-pointer">FB</div>
+                        <div class="w-10 h-10 bg-gray-50 rounded-lg flex items-center justify-center hover:bg-green-50 cursor-pointer">IG</div>
+                        <div class="w-10 h-10 bg-gray-50 rounded-lg flex items-center justify-center hover:bg-green-50 cursor-pointer">YT</div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Сервіс</h4>
+                    <ul class="space-y-4 text-sm text-gray-500 font-medium">
+                        <li>Бронювання</li>
+                        <li>Подарункові сертифікати</li>
+                        <li>Для власників житла</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Компанія</h4>
+                    <ul class="space-y-4 text-sm text-gray-500 font-medium">
+                        <li>Еко-стандарти</li>
+                        <li>Контакти</li>
+                        <li>Вакансії</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold mb-6">Підтримка</h4>
+                    <p class="text-sm text-gray-500 mb-4 font-medium">Є питання? Пишіть нам:</p>
+                    <p class="font-black text-[#2D5A27]">help@greenstay.ua</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-50 pt-10 text-center text-[10px] font-black text-gray-300 uppercase tracking-[0.2em]">
+                © 2026 GreenStay International. Developed for UI Final Portfolio.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. НАВІГАЦІЙНА ЛОГІКА
+        function goTo(pageId) {
+            // Приховуємо всі сторінки
+            document.querySelectorAll('.page-transition').forEach(page => page.classList.remove('active'));
+            // Показуємо потрібну
+            document.getElementById(pageId + '-page').classList.add('active');
+            // Прокрутка вгору
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 2. МОДАЛЬНІ ВІКНА
+        function toggleModal(id) {
+            const modal = document.getElementById(id);
+            modal.classList.toggle('hidden');
+        }
+
+        // 3. ДИНАМІЧНЕ ГЕНЕРУВАННЯ КАРТОК (для наповнення каталогу)
+        const grid = document.getElementById('catalog-grid');
+        const properties = [
+            { name: "Glass House", price: "4,500", loc: "Львівська обл.", img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=500" },
+            { name: "River Nest", price: "2,200", loc: "Дністер", img: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=500" },
+            { name: "Forest Shell", price: "3,800", loc: "Карпати", img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=500" },
+            { name: "Echo Cube", price: "5,100", loc: "Буковель", img: "https://images.unsplash.com/photo-1472214103451-9374bd1c798e?auto=format&fit=crop&w=500" },
+            { name: "A-Frame Classic", price: "2,900", loc: "Яремче", img: "https://images.unsplash.com/photo-1449156001935-d2863fb72690?auto=format&fit=crop&w=500" },
+            { name: "Wild Loft", price: "6,000", loc: "Одеська обл.", img: "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=500" },
+            { name: "Zen Garden", price: "3,300", loc: "Вінниця", img: "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=500" },
+            { name: "Sky Dome", price: "7,500", loc: "Високогір'я", img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=500" }
+        ];
+
+        properties.forEach(p => {
+            const card = `
+                <div class="group cursor-pointer bg-white rounded-[2rem] overflow-hidden border border-gray-50 shadow-sm hover:shadow-2xl transition-all duration-500" onclick="goTo('details')">
+                    <div class="relative overflow-hidden h-[280px]">
+                        <img src="${p.img}" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                        <div class="absolute top-5 right-5 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-tighter">🔥 Hot Choice</div>
+                    </div>
+                    <div class="p-8">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-black">${p.name}</h3>
+                                <p class="text-gray-400 text-xs font-bold">${p.loc}</p>
+                            </div>
+                            <div class="text-[#F4A261] font-bold">★ 4.9</div>
+                        </div>
+                        <div class="flex justify-between items-end pt-6 border-t border-gray-50">
+                            <div>
+                                <p class="text-2xl font-black text-[#2D5A27]">₴${p.price}</p>
+                                <p class="text-[10px] font-bold text-gray-400 uppercase">per night</p>
+                            </div>
+                            <button class="w-12 h-12 bg-gray-50 rounded-2xl flex items-center justify-center group-hover:bg-[#2D5A27] group-hover:text-white transition-colors">
+                                ➔
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            grid.innerHTML += card;
+        });
+    </script>
+</body>
+</html>
